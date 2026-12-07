@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" role="img" aria-labelledby="actTitle">
+  <title id="actTitle">UML activity diagram — booking an appointment</title>
+  <style>
+    .bg { fill: #f7fafd; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .step { fill: #ffffff; stroke: #1466a8; stroke-width: 1.6; }
+    .dec { fill: #e3eefa; stroke: #0f4c81; stroke-width: 1.6; }
+    .err { fill: #fee4e2; stroke: #b42318; stroke-width: 1.6; }
+    .ok { fill: #dcfce7; stroke: #15803d; stroke-width: 1.6; }
+    .stepText { font: 600 12.5px "Segoe UI", Arial, sans-serif; fill: #101b2d; text-anchor: middle; }
+    .small { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #2c3e55; text-anchor: middle; }
+    .flow { stroke: #405066; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .lbl { font: 700 11px "Segoe UI", Arial, sans-serif; fill: #0f4c81; }
+    .lblRed { font: 700 11px "Segoe UI", Arial, sans-serif; fill: #b42318; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#405066"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="900" height="760"/>
+  <text class="title" x="30" y="34">Activity diagram — booking an appointment</text>
+  <text class="sub" x="30" y="54">Patient or administrator · appointments.php · server-side validation</text>
+
+  <!-- Start -->
+  <circle cx="450" cy="86" r="14" fill="#101b2d"/>
+  <text class="small" x="450" y="118">start</text>
+
+  <!-- Open form -->
+  <rect class="step" x="300" y="132" width="300" height="48" rx="10"/>
+  <text class="stepText" x="450" y="155">Open booking form</text>
+  <text class="small" x="450" y="171">specialists loaded from the doctors table</text>
+
+  <!-- Enter details -->
+  <rect class="step" x="300" y="208" width="300" height="48" rx="10"/>
+  <text class="stepText" x="450" y="231">Enter patient details, specialist,</text>
+  <text class="small" x="450" y="247">date, time and reason</text>
+
+  <!-- Submit -->
+  <rect class="step" x="300" y="284" width="300" height="44" rx="10"/>
+  <text class="stepText" x="450" y="311">Submit form (POST)</text>
+
+  <!-- CSRF decision -->
+  <polygon class="dec" points="450,352 570,400 450,448 330,400"/>
+  <text class="stepText" x="450" y="396">CSRF token</text>
+  <text class="small" x="450" y="412">valid?</text>
+
+  <!-- Validation decision -->
+  <polygon class="dec" points="450,472 610,524 450,576 290,524"/>
+  <text class="stepText" x="450" y="518">Input valid?</text>
+  <text class="small" x="450" y="534">date ≥ today · 09:00–17:00 · email · phone</text>
+
+  <!-- Clash decision -->
+  <polygon class="dec" points="450,600 610,652 450,704 290,652"/>
+  <text class="stepText" x="450" y="646">Slot free for</text>
+  <text class="small" x="450" y="662">that specialist?</text>
+
+  <!-- Success -->
+  <rect class="ok" x="700" y="628" width="170" height="48" rx="10"/>
+  <text class="stepText" x="785" y="650">Save appointment</text>
+  <text class="small" x="785" y="666">status = Confirmed</text>
+
+  <!-- Error boxes -->
+  <rect class="err" x="60" y="376" width="200" height="48" rx="10"/>
+  <text class="stepText" x="160" y="394">Reject the request</text>
+  <text class="small" x="160" y="410">"Session expired" page</text>
+
+  <rect class="err" x="40" y="500" width="220" height="48" rx="10"/>
+  <text class="stepText" x="150" y="518">Re-show form</text>
+  <text class="small" x="150" y="534">errors + previous values kept</text>
+
+  <rect class="err" x="40" y="628" width="220" height="48" rx="10"/>
+  <text class="stepText" x="150" y="646">"Already booked"</text>
+  <text class="small" x="150" y="662">choose another slot</text>
+
+  <!-- End -->
+  <circle cx="790" cy="706" r="14" fill="#15803d"/>
+  <circle cx="790" cy="706" r="20" fill="none" stroke="#15803d" stroke-width="1.6" opacity="0.5"/>
+  <text class="small" x="790" y="740">end — record stored in MySQL</text>
+
+  <!-- Flow lines -->
+  <path class="flow" d="M450 100 L450 132"/>
+  <path class="flow" d="M450 180 L450 208"/>
+  <path class="flow" d="M450 256 L450 284"/>
+  <path class="flow" d="M450 328 L450 352"/>
+  <path class="flow" d="M450 448 L450 472"/>
+  <path class="flow" d="M450 576 L450 600"/>
+
+  <path class="flow" d="M330 400 L260 400"/>
+  <text class="lblRed" x="272" y="392">no</text>
+
+  <path class="flow" d="M290 524 L260 524"/>
+  <text class="lblRed" x="200" y="516">no</text>
+
+  <path class="flow" d="M290 652 L260 652"/>
+  <text class="lblRed" x="146" y="644">no</text>
+
+  <path class="flow" d="M610 652 L700 652"/>
+  <text class="lbl" x="628" y="644">yes</text>
+
+  <path class="flow" d="M785 676 L785 706"/>
+  <path class="flow" d="M160 424 L160 500"/>
+  <text class="small" x="176" y="466">visitor reloads</text>
+  <path class="flow" d="M150 548 L150 628"/>
+  <path class="flow" d="M270 628 L330 600" marker-end="url(#arrow)"/>
+  <path class="flow" d="M570 400 L560 400 L560 616" opacity="0"/>
+  <text class="lbl" x="586" y="392">yes</text>
+  <text class="lbl" x="586" y="516">yes</text>
+</svg>

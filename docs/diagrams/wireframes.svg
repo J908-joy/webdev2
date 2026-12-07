@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-labelledby="wfTitle">
+  <title id="wfTitle">Wireframes of the main system pages</title>
+  <style>
+    .bg { fill: #f7fafd; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .frame { fill: #ffffff; stroke: #0f4c81; stroke-width: 1.6; }
+    .bar { fill: #0f4c81; }
+    .barText { font: 700 9px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+    .sketch { fill: #eef3f9; stroke: #97a4b5; stroke-width: 1; }
+    .sketchDark { fill: #dce7f3; stroke: #7d8fa3; stroke-width: 1; }
+    .accent { fill: #1466a8; }
+    .t { font: 600 9px "Segoe UI", Arial, sans-serif; fill: #2c3e55; }
+    .tS { font: 500 8px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .tW { font: 700 8.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+    .name { font: 700 10px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .arrow { stroke: #b42318; stroke-width: 1.1; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1100" height="900"/>
+  <text class="title" x="30" y="30">Layout sketches — main system pages</text>
+  <text class="tS" x="30" y="48" style="font-size:11px">Header carries the brand and role-based navigation; each page then follows the same card grid.</text>
+
+  <!-- ============ 1 landing / dashboard ============ -->
+  <g>
+    <text class="name" x="30" y="76">1 · index.php — public landing page</text>
+    <rect class="frame" x="30" y="84" width="330" height="220" rx="6"/>
+    <rect class="bar" x="30" y="84" width="330" height="22" rx="6"/>
+    <text class="tW" x="40" y="99">EliteCare  |  Dashboard</text>
+    <text class="tW" x="250" y="99">Sign in · Create account</text>
+    <rect class="accent" x="42" y="116" width="306" height="66" rx="6"/>
+    <text class="tW" x="54" y="134" style="font-size:10px">Calm, coordinated care starts here.</text>
+    <rect class="sketch" x="54" y="142" width="86" height="14" rx="3" style="fill:#ffffff"/>
+    <text class="t" x="62" y="152" style="fill:#0f4c81">Create account</text>
+    <rect class="sketch" x="148" y="142" width="60" height="14" rx="3" style="fill:#cfe0f2"/>
+    <text class="t" x="155" y="152">Sign in</text>
+    <rect class="sketch" x="42" y="192" width="96" height="52" rx="4"/>
+    <text class="t" x="48" y="204">Scheduling</text>
+    <rect class="sketch" x="42" y="212" width="80" height="4" rx="2"/>
+    <rect class="sketch" x="42" y="222" width="70" height="4" rx="2"/>
+    <rect class="sketch" x="146" y="192" width="96" height="52" rx="4"/>
+    <text class="t" x="152" y="204">Clinical records</text>
+    <rect class="sketch" x="146" y="212" width="80" height="4" rx="2"/>
+    <rect class="sketch" x="250" y="192" width="98" height="52" rx="4"/>
+    <text class="t" x="256" y="204">Billing &amp; reports</text>
+    <rect class="sketch" x="250" y="212" width="80" height="4" rx="2"/>
+    <rect class="bar" x="30" y="286" width="330" height="18" rx="6"/>
+    <text class="tW" x="40" y="299">Footer — course, institution, demo notice</text>
+  </g>
+
+  <!-- ============ 2 sign in ============ -->
+  <g>
+    <text class="name" x="390" y="76">2 · login.php — two-column split</text>
+    <rect class="frame" x="390" y="84" width="330" height="220" rx="6"/>
+    <rect class="bar" x="390" y="84" width="330" height="22" rx="6"/>
+    <text class="tW" x="400" y="99">EliteCare  |  Sign in</text>
+    <rect class="accent" x="402" y="116" width="140" height="176" rx="6"/>
+    <text class="tW" x="414" y="136">EliteCare Medical</text>
+    <text class="tW" x="414" y="150">Hospital</text>
+    <rect class="sketch" x="414" y="160" width="116" height="3" rx="1.5" style="fill:#7fb2e0;stroke:none"/>
+    <rect class="sketch" x="414" y="172" width="100" height="3" rx="1.5" style="fill:#7fb2e0;stroke:none"/>
+    <text class="tW" x="414" y="196" style="font-weight:500">✓ book online</text>
+    <text class="tW" x="414" y="210" style="font-weight:500">✓ no double booking</text>
+    <text class="tW" x="414" y="224" style="font-weight:500">✓ CSRF protected</text>
+    <rect class="sketch" x="554" y="120" width="154" height="172" rx="6"/>
+    <text class="t" x="564" y="136" style="font-size:10px">Sign in</text>
+    <text class="tS" x="564" y="152">Email</text>
+    <rect class="sketchDark" x="564" y="156" width="134" height="14" rx="3"/>
+    <text class="tS" x="564" y="184">Password</text>
+    <rect class="sketchDark" x="564" y="188" width="134" height="14" rx="3"/>
+    <rect class="sketchDark" x="564" y="208" width="10" height="10" rx="2"/>
+    <text class="tS" x="578" y="217">Keep me signed in</text>
+    <rect class="accent" x="564" y="226" width="134" height="16" rx="3"/>
+    <text class="tW" x="612" y="237">Sign in</text>
+    <text class="tS" x="564" y="258">No account? Create one.</text>
+    <text class="tS" x="564" y="272">(error / timeout banners appear here)</text>
+    <rect class="bar" x="390" y="286" width="330" height="18" rx="6"/>
+  </g>
+
+  <!-- ============ 3 appointments ============ -->
+  <g>
+    <text class="name" x="750" y="76">3 · appointments.php — form + filterable register</text>
+    <rect class="frame" x="750" y="84" width="320" height="220" rx="6"/>
+    <rect class="bar" x="750" y="84" width="320" height="22" rx="6"/>
+    <text class="tW" x="758" y="99">Dashboard  Appointments  Billing  Reports  Patients …</text>
+    <text class="t" x="762" y="120" style="font-size:10px">Appointment register</text>
+    <rect class="sketch" x="762" y="128" width="140" height="146" rx="5"/>
+    <text class="t" x="770" y="142">Book an appointment</text>
+    <text class="tS" x="770" y="156">Patient name</text>
+    <rect class="sketchDark" x="770" y="160" width="124" height="11" rx="2"/>
+    <text class="tS" x="770" y="182">Email · Phone</text>
+    <rect class="sketchDark" x="770" y="186" width="58" height="11" rx="2"/>
+    <rect class="sketchDark" x="836" y="186" width="58" height="11" rx="2"/>
+    <text class="tS" x="770" y="208">Specialist</text>
+    <rect class="sketchDark" x="770" y="212" width="124" height="11" rx="2"/>
+    <text class="tS" x="770" y="234">Date · Time</text>
+    <rect class="sketchDark" x="770" y="238" width="58" height="11" rx="2"/>
+    <rect class="sketchDark" x="836" y="238" width="58" height="11" rx="2"/>
+    <rect class="accent" x="770" y="256" width="80" height="13" rx="3"/>
+    <text class="tW" x="782" y="266">Confirm</text>
+    <rect class="sketch" x="912" y="128" width="146" height="146" rx="5"/>
+    <text class="t" x="920" y="142">109 appointments</text>
+    <text class="tS" x="920" y="156">Search · Specialist · Status · Dates</text>
+    <rect class="sketchDark" x="920" y="162" width="130" height="10" rx="2"/>
+    <rect class="sketchDark" x="920" y="176" width="130" height="10" rx="2"/>
+    <rect class="sketchDark" x="920" y="192" width="130" height="10" rx="2"/>
+    <rect class="sketchDark" x="920" y="206" width="130" height="10" rx="2"/>
+    <rect class="sketchDark" x="920" y="220" width="130" height="10" rx="2"/>
+    <text class="tS" x="920" y="246">Table scrolls horizontally on phones;</text>
+    <text class="tS" x="920" y="258">Edit / Cancel / Delete per row.</text>
+    <rect class="bar" x="750" y="286" width="320" height="18" rx="6"/>
+  </g>
+
+  <!-- ============ 4 billing ============ -->
+  <g>
+    <text class="name" x="30" y="336">4 · billing.php — invoice form + ledger (administrator)</text>
+    <rect class="frame" x="30" y="344" width="330" height="210" rx="6"/>
+    <rect class="bar" x="30" y="344" width="330" height="22" rx="6"/>
+    <text class="tW" x="40" y="359">Dashboard  Appointments  Billing  Reports …</text>
+    <text class="t" x="42" y="380" style="font-size:10px">Billing ledger</text>
+    <rect class="sketch" x="42" y="388" width="70" height="34" rx="4"/>
+    <text class="tS" x="48" y="400">Invoices</text>
+    <text class="t" x="48" y="414">75</text>
+    <rect class="sketch" x="120" y="388" width="70" height="34" rx="4"/>
+    <text class="tS" x="126" y="400">Billed</text>
+    <text class="t" x="126" y="414">KSh …</text>
+    <rect class="sketch" x="198" y="388" width="70" height="34" rx="4"/>
+    <text class="tS" x="204" y="400">Paid</text>
+    <text class="t" x="204" y="414">KSh …</text>
+    <rect class="sketch" x="276" y="388" width="70" height="34" rx="4"/>
+    <text class="tS" x="282" y="400">Outstanding</text>
+    <text class="t" x="282" y="414">KSh …</text>
+    <rect class="sketch" x="42" y="430" width="140" height="112" rx="5"/>
+    <text class="t" x="50" y="444">Generate a bill</text>
+    <rect class="sketchDark" x="50" y="452" width="124" height="11" rx="2"/>
+    <rect class="sketchDark" x="50" y="470" width="58" height="11" rx="2"/>
+    <rect class="sketchDark" x="116" y="470" width="58" height="11" rx="2"/>
+    <rect class="sketchDark" x="50" y="488" width="58" height="11" rx="2"/>
+    <rect class="sketchDark" x="116" y="488" width="58" height="11" rx="2"/>
+    <rect class="accent" x="50" y="512" width="90" height="13" rx="3"/>
+    <text class="tW" x="60" y="522">Generate invoice</text>
+    <rect class="sketch" x="192" y="430" width="154" height="112" rx="5"/>
+    <text class="t" x="200" y="444">Ledger</text>
+    <text class="tS" x="200" y="458">Patient · Consult · Medical · Total</text>
+    <text class="tS" x="200" y="472">Method · Status · Actions</text>
+    <rect class="sketchDark" x="200" y="478" width="138" height="9" rx="2"/>
+    <rect class="sketchDark" x="200" y="492" width="138" height="9" rx="2"/>
+    <rect class="sketchDark" x="200" y="506" width="138" height="9" rx="2"/>
+    <rect class="sketchDark" x="200" y="520" width="138" height="9" rx="2"/>
+    <text class="tS" x="200" y="540">Footer row: totals shown</text>
+    <rect class="bar" x="30" y="536" width="330" height="18" rx="6"/>
+  </g>
+
+  <!-- ============ 5 reports ============ -->
+  <g>
+    <text class="name" x="390" y="336">5 · reports.php — three reports, charts and export</text>
+    <rect class="frame" x="390" y="344" width="330" height="210" rx="6"/>
+    <rect class="bar" x="390" y="344" width="330" height="22" rx="6"/>
+    <text class="tW" x="400" y="359">Dashboard  Appointments  Billing  Reports …</text>
+    <rect class="sketch" x="402" y="374" width="306" height="24" rx="4"/>
+    <text class="tS" x="410" y="389">Report from [date] to [date]   Apply   Print   Export CSV</text>
+    <rect class="sketch" x="402" y="404" width="306" height="58" rx="5"/>
+    <text class="t" x="410" y="418">Report 1 — appointments per specialist</text>
+    <rect class="accent" x="410" y="424" width="14" height="30" rx="2"/>
+    <rect class="accent" x="432" y="432" width="14" height="22" rx="2"/>
+    <rect class="accent" x="454" y="428" width="14" height="26" rx="2"/>
+    <rect class="accent" x="476" y="436" width="14" height="18" rx="2"/>
+    <rect class="accent" x="498" y="440" width="14" height="14" rx="2"/>
+    <text class="tS" x="530" y="432">table with totals below</text>
+    <text class="tS" x="530" y="446">(5 specialists, cancelled count)</text>
+    <rect class="sketch" x="402" y="468" width="306" height="42" rx="5"/>
+    <text class="t" x="410" y="482">Report 2 — revenue by month</text>
+    <text class="tS" x="410" y="498">billed · collected · outstanding, six months</text>
+    <rect class="sketch" x="402" y="516" width="306" height="30" rx="5"/>
+    <text class="t" x="410" y="530">Report 3 — status mix + busiest weekdays</text>
+    <rect class="bar" x="390" y="536" width="330" height="18" rx="6"/>
+  </g>
+
+  <!-- ============ 6 patients ============ -->
+  <g>
+    <text class="name" x="750" y="336">6 · patients.php — search + clinical history</text>
+    <rect class="frame" x="750" y="344" width="320" height="210" rx="6"/>
+    <rect class="bar" x="750" y="344" width="320" height="22" rx="6"/>
+    <text class="tW" x="758" y="359">Dashboard  Appointments  Billing  Reports  Patients</text>
+    <text class="t" x="762" y="380" style="font-size:10px">Patient records</text>
+    <rect class="sketchDark" x="762" y="388" width="180" height="12" rx="3"/>
+    <rect class="accent" x="948" y="388" width="40" height="12" rx="3"/>
+    <text class="tW" x="954" y="397">Search</text>
+    <rect class="sketch" x="762" y="408" width="296" height="56" rx="5"/>
+    <text class="tS" x="770" y="422">Patient · Contact · Visits · First · Latest · View</text>
+    <rect class="sketchDark" x="770" y="426" width="280" height="9" rx="2"/>
+    <rect class="sketchDark" x="770" y="440" width="280" height="9" rx="2"/>
+    <rect class="sketchDark" x="770" y="454" width="280" height="9" rx="2"/>
+    <rect class="sketch" x="762" y="472" width="296" height="62" rx="5"/>
+    <text class="t" x="770" y="486">Clinical history — selected patient</text>
+    <text class="tS" x="770" y="500">Date · Time · Specialist · Reason · Status</text>
+    <rect class="sketchDark" x="770" y="506" width="280" height="9" rx="2"/>
+    <rect class="sketchDark" x="770" y="520" width="280" height="9" rx="2"/>
+    <rect class="bar" x="750" y="536" width="320" height="18" rx="6"/>
+  </g>
+
+  <!-- ============ 7 mobile ============ -->
+  <g>
+    <text class="name" x="30" y="586">7 · Mobile layout (≤ 600 px) — collapsed navigation, stacked cards</text>
+    <rect class="frame" x="30" y="594" width="150" height="272" rx="10"/>
+    <rect class="bar" x="30" y="594" width="150" height="26" rx="10"/>
+    <text class="tW" x="38" y="611">EliteCare</text>
+    <rect class="sketch" x="132" y="600" width="40" height="14" rx="3"/>
+    <text class="tS" x="138" y="610">☰ Menu</text>
+    <rect class="accent" x="40" y="628" width="130" height="46" rx="5"/>
+    <text class="tW" x="48" y="646">Welcome back, Grace</text>
+    <rect class="sketch" x="48" y="654" width="50" height="12" rx="3" style="fill:#fff"/>
+    <text class="t" x="53" y="663" style="fill:#0f4c81">Book</text>
+    <rect class="sketch" x="40" y="682" width="130" height="40" rx="5"/>
+    <text class="tS" x="48" y="696">stat tile</text>
+    <rect class="sketch" x="40" y="728" width="130" height="40" rx="5"/>
+    <text class="tS" x="48" y="742">stat tile</text>
+    <rect class="sketch" x="40" y="774" width="130" height="50" rx="5"/>
+    <text class="tS" x="48" y="788">card + table</text>
+    <rect class="sketchDark" x="48" y="794" width="114" height="8" rx="2"/>
+    <text class="tS" x="48" y="818">buttons full width</text>
+    <text class="tS" x="48" y="832">one column only</text>
+  </g>
+
+  <!-- annotations -->
+  <g>
+    <rect class="sketch" x="210" y="594" width="560" height="272" rx="8"/>
+    <text class="name" x="226" y="616">Design decisions behind the layouts</text>
+    <text class="t" x="226" y="640">• One shared header on every page: brand, role-based navigation, account menu.</text>
+    <text class="t" x="226" y="662">• Admin-only links (Billing, Reports, Patients, Specialists, Export) are hidden from</text>
+    <text class="t" x="226" y="680">   patients — and the pages themselves still refuse them with a 403.</text>
+    <text class="t" x="226" y="704">• Forms are always on the left, the resulting list on the right, so a user can see the</text>
+    <text class="t" x="226" y="722">   effect of a submission without leaving the page.</text>
+    <text class="t" x="226" y="746">• Validation summary at the top of the form, field errors underneath, previous input kept.</text>
+    <text class="t" x="226" y="770">• Colour is meaningful: blue = confirmed, green = paid/completed, amber = unpaid,</text>
+    <text class="t" x="226" y="788">   red = cancelled. Colour is never the only signal — the label is always written out.</text>
+    <text class="t" x="226" y="812">• Tables scroll inside their card on small screens instead of breaking the page.</text>
+    <text class="t" x="226" y="836">• Print stylesheet hides navigation so reports print cleanly as PDF.</text>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" role="img" aria-labelledby="classTitle">
+  <title id="classTitle">UML class diagram — EliteCare application layers</title>
+  <style>
+    .bg { fill: #f7fafd; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .box { fill: #ffffff; stroke: #1466a8; stroke-width: 1.6; }
+    .boxHead { fill: #0f4c81; }
+    .boxHeadText { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+    .member { font: 500 10.8px "Consolas", "Courier New", monospace; fill: #101b2d; }
+    .sec { stroke: #d8e2ed; stroke-width: 1; }
+    .rel { stroke: #405066; stroke-width: 1.5; fill: none; marker-end: url(#openArrow); }
+    .dep { stroke: #0f766e; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; marker-end: url(#openTeal); }
+    .relText { font: 600 10.5px "Segoe UI", Arial, sans-serif; fill: #2c3e55; }
+  </style>
+  <defs>
+    <marker id="openArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#405066" stroke-width="1.5"/>
+    </marker>
+    <marker id="openTeal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="980" height="660"/>
+  <text class="title" x="30" y="32">Class diagram — layers, models and database tables</text>
+  <text class="sub" x="30" y="52">PHP procedural code grouped by responsibility (classes shown for the persistent entities)</text>
+
+  <!-- ============ PRESENTATION LAYER ============ -->
+  <rect class="box" x="30" y="80" width="270" height="196" rx="8"/>
+  <rect class="boxHead" x="30" y="80" width="270" height="30" rx="8"/>
+  <text class="boxHeadText" x="165" y="100">Page controllers</text>
+  <line class="sec" x1="30" y1="128" x2="300" y2="128"/>
+  <text class="member" x="42" y="146">index.php</text>
+  <text class="member" x="42" y="164">appointments.php</text>
+  <text class="member" x="42" y="182">billing.php</text>
+  <text class="member" x="42" y="200">reports.php</text>
+  <text class="member" x="42" y="218">patients.php / doctors.php</text>
+  <text class="member" x="42" y="236">login.php / register.php</text>
+  <text class="member" x="42" y="254">profile.php / logout.php / export.php</text>
+
+  <!-- ============ BUSINESS LAYER ============ -->
+  <rect class="box" x="355" y="80" width="290" height="256" rx="8"/>
+  <rect class="boxHead" x="355" y="80" width="290" height="30" rx="8"/>
+  <text class="boxHeadText" x="500" y="100">includes/ — shared function libraries</text>
+  <line class="sec" x1="355" y1="128" x2="645" y2="128"/>
+  <text class="member" x="367" y="146">bootstrap.php — session + includes</text>
+  <text class="member" x="367" y="164">config.php — config() / env_value()</text>
+  <text class="member" x="367" y="182">db.php — db(), install_schema()</text>
+  <text class="member" x="367" y="200">auth.php — current_user(), require_admin()</text>
+  <text class="member" x="367" y="218">     attempt_login(), rate_limit()</text>
+  <text class="member" x="367" y="236">validation.php — validate_*()</text>
+  <text class="member" x="367" y="254">models.php — all SQL / CRUD functions</text>
+  <text class="member" x="367" y="272">helpers.php — e(), csrf_*(), money(), bar_chart()</text>
+  <text class="member" x="367" y="290">layout.php — page_start() / page_end()</text>
+  <text class="member" x="367" y="316" style="fill:#0f766e">Testing: tests/run-tests.php</text>
+
+  <!-- ============ DATA LAYER ============ -->
+  <rect class="box" x="710" y="80" width="240" height="150" rx="8"/>
+  <rect class="boxHead" x="710" y="80" width="240" height="30" rx="8"/>
+  <text class="boxHeadText" x="830" y="100">PDO connection</text>
+  <line class="sec" x1="710" y1="128" x2="950" y2="128"/>
+  <text class="member" x="722" y="146">driver: mysql | sqlite</text>
+  <text class="member" x="722" y="164">ERRMODE_EXCEPTION</text>
+  <text class="member" x="722" y="182">EMULATE_PREPARES = false</text>
+  <text class="member" x="722" y="200">prepare() → execute([...])</text>
+  <text class="member" x="722" y="218">utf8mb4 · busy_timeout</text>
+
+  <!-- ============ TABLES ============ -->
+  <rect class="box" x="40" y="380" width="200" height="150" rx="8"/>
+  <rect class="boxHead" x="40" y="380" width="200" height="28" rx="8"/>
+  <text class="boxHeadText" x="140" y="399">users</text>
+  <line class="sec" x1="40" y1="416" x2="240" y2="416"/>
+  <text class="member" x="50" y="432">id (PK)</text>
+  <text class="member" x="50" y="448">full_name</text>
+  <text class="member" x="50" y="464">email (UNIQUE)</text>
+  <text class="member" x="50" y="480">password_hash</text>
+  <text class="member" x="50" y="496">role  admin | patient</text>
+  <text class="member" x="50" y="512">is_active, created_at</text>
+
+  <rect class="box" x="275" y="380" width="210" height="150" rx="8"/>
+  <rect class="boxHead" x="275" y="380" width="210" height="28" rx="8"/>
+  <text class="boxHeadText" x="380" y="399">doctors</text>
+  <line class="sec" x1="275" y1="416" x2="485" y2="416"/>
+  <text class="member" x="285" y="432">id (PK)</text>
+  <text class="member" x="285" y="448">full_name</text>
+  <text class="member" x="285" y="464">specialty</text>
+  <text class="member" x="285" y="480">is_active</text>
+  <text class="member" x="285" y="496">created_at</text>
+  <text class="member" x="285" y="512">UNIQUE(full_name, specialty)</text>
+
+  <rect class="box" x="520" y="380" width="230" height="196" rx="8"/>
+  <rect class="boxHead" x="520" y="380" width="230" height="28" rx="8"/>
+  <text class="boxHeadText" x="635" y="399">appointments</text>
+  <line class="sec" x1="520" y1="416" x2="750" y2="416"/>
+  <text class="member" x="530" y="432">id (PK)</text>
+  <text class="member" x="530" y="448">doctor_id (FK → doctors)</text>
+  <text class="member" x="530" y="464">created_by_user_id (FK → users)</text>
+  <text class="member" x="530" y="480">patient_name / email / phone</text>
+  <text class="member" x="530" y="496">appointment_date, appointment_time</text>
+  <text class="member" x="530" y="512">reason</text>
+  <text class="member" x="530" y="528">status  Confirmed | Completed | Cancelled</text>
+  <text class="member" x="530" y="544">created_at, updated_at</text>
+  <text class="member" x="530" y="560">id down: idx(doctor,date,time)</text>
+
+  <rect class="box" x="790" y="380" width="170" height="150" rx="8"/>
+  <rect class="boxHead" x="790" y="380" width="170" height="28" rx="8"/>
+  <text class="boxHeadText" x="875" y="399">bills</text>
+  <line class="sec" x1="790" y1="416" x2="960" y2="416"/>
+  <text class="member" x="800" y="432">id (PK)</text>
+  <text class="member" x="800" y="448">patient_name</text>
+  <text class="member" x="800" y="464">consultation_fee</text>
+  <text class="member" x="800" y="480">medical_fee</text>
+  <text class="member" x="800" y="496">total_amount</text>
+  <text class="member" x="800" y="512">payment_method / status</text>
+
+  <rect class="box" x="40" y="556" width="240" height="80" rx="8"/>
+  <rect class="boxHead" x="40" y="556" width="240" height="28" rx="8"/>
+  <text class="boxHeadText" x="160" y="575">auth_events</text>
+  <line class="sec" x1="40" y1="592" x2="280" y2="592"/>
+  <text class="member" x="50" y="608">id · ip_hash (HMAC) · event_type · occurred_at</text>
+  <text class="member" x="50" y="626">used by rate_limit() and clear_rate_limit()</text>
+
+  <rect class="box" x="310" y="556" width="250" height="80" rx="8"/>
+  <rect class="boxHead" x="310" y="556" width="250" height="28" rx="8"/>
+  <text class="boxHeadText" x="435" y="575">remember_tokens</text>
+  <line class="sec" x1="310" y1="592" x2="560" y2="592"/>
+  <text class="member" x="320" y="608">user_id (FK → users, ON DELETE CASCADE)</text>
+  <text class="member" x="320" y="626">selector (UNIQUE) · validator_hash · expires_at</text>
+
+  <!-- Relationships -->
+  <path class="rel" d="M165 276 L165 380"/>
+  <text class="relText" x="174" y="332">uses models (SQL)</text>
+
+  <path class="rel" d="M340 276 L340 380"/>
+  <text class="relText" x="349" y="352">db()</text>
+
+  <path class="rel" d="M600 276 L830 230"/>
+  <text class="relText" x="640" y="246">query / execute</text>
+
+  <path class="dep" d="M240 455 L275 455"/>
+  <text class="relText" x="238" y="472" style="font-size:9.6px">1 : n appointments</text>
+
+  <path class="dep" d="M485 470 L520 470"/>
+  <text class="relText" x="470" y="440" style="font-size:9.6px">1 : n</text>
+
+  <path class="dep" d="M750 500 L790 500"/>
+  <text class="relText" x="752" y="486" style="font-size:9.6px">billing</text>
+</svg>

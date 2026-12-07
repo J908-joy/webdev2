@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="980" height="700" role="img" aria-labelledby="seqTitle">
+  <title id="seqTitle">UML sequence diagram — signing in</title>
+  <style>
+    .bg { fill: #f7fafd; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .lifeline { stroke: #97a4b5; stroke-width: 1.2; stroke-dasharray: 5 5; }
+    .head { fill: #0f4c81; }
+    .headText { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+    .call { stroke: #1466a8; stroke-width: 1.6; fill: none; marker-end: url(#arrowBlue); }
+    .ret { stroke: #0f766e; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrowTeal); }
+    .msg { font: 500 11.5px "Segoe UI", Arial, sans-serif; fill: #101b2d; }
+    .note { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+    .noteText { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #92400e; }
+    .act { fill: #e3eefa; stroke: #1466a8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1466a8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="980" height="700"/>
+  <text class="title" x="30" y="34">Sequence diagram — signing in and starting a session</text>
+  <text class="sub" x="30" y="54">login.php → includes/auth.php → MySQL · remember-me cookie issued on request</text>
+
+  <!-- Lifelines -->
+  <g>
+    <rect class="head" x="40" y="76" width="150" height="34" rx="6"/>
+    <text class="headText" x="115" y="98">Browser</text>
+    <line class="lifeline" x1="115" y1="110" x2="115" y2="660"/>
+
+    <rect class="head" x="250" y="76" width="160" height="34" rx="6"/>
+    <text class="headText" x="330" y="98">login.php</text>
+    <line class="lifeline" x1="330" y1="110" x2="330" y2="660"/>
+
+    <rect class="head" x="470" y="76" width="170" height="34" rx="6"/>
+    <text class="headText" x="555" y="98">includes/auth.php</text>
+    <line class="lifeline" x1="555" y1="110" x2="555" y2="660"/>
+
+    <rect class="head" x="700" y="76" width="130" height="34" rx="6"/>
+    <text class="headText" x="765" y="98">MySQL</text>
+    <line class="lifeline" x1="765" y1="110" x2="765" y2="660"/>
+
+    <rect class="head" x="860" y="76" width="100" height="34" rx="6"/>
+    <text class="headText" x="910" y="98">Session</text>
+    <line class="lifeline" x1="910" y1="110" x2="910" y2="660"/>
+  </g>
+
+  <!-- 1 GET login.php -->
+  <line class="call" x1="115" y1="140" x2="325" y2="140"/>
+  <text class="msg" x="128" y="133">1. GET login.php</text>
+  <rect class="act" x="320" y="140" width="10" height="56"/>
+  <line class="ret" x1="330" y1="188" x2="115" y2="188"/>
+  <text class="msg" x="128" y="182">2. HTML form + CSRF token</text>
+  <text class="msg" x="336" y="146">3. csrf_token()</text>
+
+  <!-- 4 POST -->
+  <line class="call" x1="115" y1="222" x2="325" y2="222"/>
+  <text class="msg" x="128" y="215">4. POST email, password, _token</text>
+  <rect class="act" x="320" y="222" width="10" height="300"/>
+
+  <!-- 5 verify csrf -->
+  <line class="call" x1="330" y1="252" x2="548" y2="252"/>
+  <text class="msg" x="340" y="245">5. require_csrf()</text>
+  <rect class="act" x="550" y="252" width="10" height="40"/>
+
+  <path d="M330 240 L336 240" stroke="none"/>
+  <!-- 6 rate limit count -->
+  <line class="call" x1="555" y1="318" x2="760" y2="318"/>
+  <text class="msg" x="566" y="311">6. COUNT recent auth_events</text>
+  <line class="ret" x1="765" y1="342" x2="555" y2="342"/>
+  <text class="msg" x="600" y="336">attempts in the window</text>
+
+  <rect class="note" x="330" y="352" width="230" height="42" rx="6"/>
+  <text class="noteText" x="344" y="370">Too many attempts → 429 page</text>
+  <text class="noteText" x="344" y="386">(8 per 15 minutes per IP hash)</text>
+
+  <!-- 7 select user -->
+  <line class="call" x1="555" y1="416" x2="760" y2="416"/>
+  <text class="msg" x="566" y="409">7. SELECT user by email</text>
+  <line class="ret" x1="765" y1="440" x2="555" y2="440"/>
+  <text class="msg" x="600" y="434">id, password_hash, role, is_active</text>
+
+  <!-- 8 verify -->
+  <rect class="note" x="555" y="456" width="290" height="42" rx="6"/>
+  <text class="noteText" x="569" y="474">password_verify($password, $hash)</text>
+  <text class="noteText" x="569" y="490">failure → "Email or password is incorrect"</text>
+
+  <!-- 9 establish session -->
+  <line class="call" x1="555" y1="524" x2="905" y2="524"/>
+  <text class="msg" x="566" y="517">8. session_regenerate_id(true) + user_id, csrf_token</text>
+
+  <!-- 10 remember cookie -->
+  <line class="call" x1="555" y1="556" x2="760" y2="556"/>
+  <text class="msg" x="566" y="549">9. INSERT remember_tokens (selector, validator_hash)</text>
+
+  <!-- 11 response -->
+  <line class="ret" x1="330" y1="596" x2="115" y2="596"/>
+  <text class="msg" x="128" y="590">10. 303 redirect to index.php</text>
+  <text class="msg" x="128" y="608">Set-Cookie: session (HttpOnly) + remember cookie</text>
+
+  <!-- 12 dashboard -->
+  <line class="call" x1="115" y1="636" x2="325" y2="636"/>
+  <text class="msg" x="128" y="629">11. GET index.php</text>
+  <line class="ret" x1="330" y1="660" x2="115" y2="660"/>
+</svg>

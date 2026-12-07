@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="erdTitle">
+  <title id="erdTitle">Entity relationship diagram — EliteCare MySQL database</title>
+  <style>
+    .bg { fill: #f7fafd; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .entity { fill: #ffffff; stroke: #1466a8; stroke-width: 1.7; }
+    .ehead { fill: #0f4c81; }
+    .etext { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #fff; text-anchor: middle; }
+    .attr { font: 500 11px "Consolas", "Courier New", monospace; fill: #101b2d; }
+    .pk { font-weight: 700; fill: #0a2f52; }
+    .fk { fill: #0f766e; }
+    .line { stroke: #405066; stroke-width: 1.6; fill: none; }
+    .cardText { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #b42318; }
+    .relText { font: 600 10.5px "Segoe UI", Arial, sans-serif; fill: #2c3e55; }
+    .legend { font: 500 11px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+  </style>
+  <defs>
+    <marker id="crowFoot" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+      <path d="M1 1 L13 7 M1 7 L13 7 M1 13 L13 7" fill="none" stroke="#405066" stroke-width="1.4"/>
+    </marker>
+    <marker id="oneBar" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M2 1 L2 13" fill="none" stroke="#405066" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="720"/>
+  <text class="title" x="30" y="32">Entity relationship diagram — elitecare database</text>
+  <text class="sub" x="30" y="52">Crow's-foot notation · PK primary key · FK foreign key · U unique</text>
+
+  <!-- users -->
+  <rect class="entity" x="40" y="90" width="250" height="190" rx="8"/>
+  <rect class="ehead" x="40" y="90" width="250" height="30" rx="8"/>
+  <text class="etext" x="165" y="110">users</text>
+  <text class="attr pk" x="54" y="140">PK  id</text>
+  <text class="attr" x="54" y="160">    full_name</text>
+  <text class="attr" x="54" y="180">U   email</text>
+  <text class="attr" x="54" y="200">    password_hash</text>
+  <text class="attr" x="54" y="220">    role : admin | patient</text>
+  <text class="attr" x="54" y="240">    is_active</text>
+  <text class="attr" x="54" y="260">    created_at</text>
+
+  <!-- doctors -->
+  <rect class="entity" x="380" y="90" width="250" height="150" rx="8"/>
+  <rect class="ehead" x="380" y="90" width="250" height="30" rx="8"/>
+  <text class="etext" x="505" y="110">doctors</text>
+  <text class="attr pk" x="394" y="140">PK  id</text>
+  <text class="attr" x="394" y="160">    full_name</text>
+  <text class="attr" x="394" y="180">    specialty</text>
+  <text class="attr" x="394" y="200">    is_active</text>
+  <text class="attr" x="394" y="220">U   (full_name, specialty)</text>
+
+  <!-- appointments -->
+  <rect class="entity" x="330" y="300" width="310" height="250" rx="8"/>
+  <rect class="ehead" x="330" y="300" width="310" height="30" rx="8"/>
+  <text class="etext" x="485" y="320">appointments</text>
+  <text class="attr pk" x="344" y="350">PK  id</text>
+  <text class="attr fk" x="344" y="372">FK  doctor_id → doctors.id</text>
+  <text class="attr fk" x="344" y="394">FK  created_by_user_id → users.id</text>
+  <text class="attr" x="344" y="416">    patient_name / email / phone</text>
+  <text class="attr" x="344" y="438">    appointment_date  DATE</text>
+  <text class="attr" x="344" y="460">    appointment_time  TIME</text>
+  <text class="attr" x="344" y="482">    reason</text>
+  <text class="attr" x="344" y="504">    status : Confirmed|Completed|Cancelled</text>
+  <text class="attr" x="344" y="526">    created_at · updated_at · INDEX(doctor,date,time)</text>
+
+  <!-- bills -->
+  <rect class="entity" x="720" y="300" width="240" height="180" rx="8"/>
+  <rect class="ehead" x="720" y="300" width="240" height="30" rx="8"/>
+  <text class="etext" x="840" y="320">bills</text>
+  <text class="attr pk" x="734" y="350">PK  id</text>
+  <text class="attr" x="734" y="372">    patient_name</text>
+  <text class="attr" x="734" y="394">    consultation_fee DECIMAL</text>
+  <text class="attr" x="734" y="416">    medical_fee DECIMAL</text>
+  <text class="attr" x="734" y="438">    total_amount DECIMAL</text>
+  <text class="attr" x="734" y="460">    payment_method · payment_status</text>
+
+  <!-- remember_tokens -->
+  <rect class="entity" x="40" y="330" width="250" height="150" rx="8"/>
+  <rect class="ehead" x="40" y="330" width="250" height="30" rx="8"/>
+  <text class="etext" x="165" y="350">remember_tokens</text>
+  <text class="attr pk" x="54" y="380">PK  id</text>
+  <text class="attr fk" x="54" y="402">FK  user_id → users.id</text>
+  <text class="attr" x="54" y="424">U   selector</text>
+  <text class="attr" x="54" y="446">    validator_hash · expires_at</text>
+
+  <!-- auth_events -->
+  <rect class="entity" x="40" y="530" width="250" height="120" rx="8"/>
+  <rect class="ehead" x="40" y="530" width="250" height="30" rx="8"/>
+  <text class="etext" x="165" y="550">auth_events</text>
+  <text class="attr pk" x="54" y="580">PK  id</text>
+  <text class="attr" x="54" y="602">    ip_hash CHAR(64) HMAC</text>
+  <text class="attr" x="54" y="624">    event_type · occurred_at</text>
+
+  <!-- relationships -->
+  <!-- users (1) to remember_tokens (n) -->
+  <path class="line" d="M165 280 L165 330" marker-start="url(#oneBar)" marker-end="url(#crowFoot)"/>
+  <text class="relText" x="176" y="308">1 : n  (issues)</text>
+
+  <!-- users (1) to appointments (n) -->
+  <path class="line" d="M290 240 L310 240 L310 360 L330 360" marker-start="url(#oneBar)" marker-end="url(#crowFoot)"/>
+  <text class="relText" x="252" y="330">1 : n  books</text>
+
+  <!-- doctors (1) to appointments (n) -->
+  <path class="line" d="M505 240 L505 300" marker-start="url(#oneBar)" marker-end="url(#crowFoot)"/>
+  <text class="relText" x="516" y="276">1 : n  handles</text>
+
+  <!-- appointments (n) to bills (1), linked by patient name -->
+  <path class="line" d="M640 420 L720 420" marker-start="url(#crowFoot)" marker-end="url(#oneBar)" stroke-dasharray="6 4"/>
+  <text class="relText" x="642" y="406" style="font-size:10px">invoiced for (by patient name)</text>
+
+  <!-- Legend -->
+  <rect class="entity" x="620" y="560" width="340" height="130" rx="8"/>
+  <rect class="ehead" x="620" y="560" width="340" height="28" rx="8"/>
+  <text class="etext" x="790" y="579">Cardinality and normalisation notes</text>
+  <text class="legend" x="634" y="608">users 1 ──── n appointments : a user books many visits</text>
+  <text class="legend" x="634" y="628">doctors 1 ──── n appointments : a specialist handles many</text>
+  <text class="legend" x="634" y="648">appointments → bills : invoices reference the patient by name</text>
+  <text class="legend" x="634" y="668">All tables are in 3NF; no repeating groups, no partial dependencies.</text>
+  <text class="legend" x="634" y="684">ON DELETE SET NULL keeps appointment history if an account is removed.</text>
+</svg>
