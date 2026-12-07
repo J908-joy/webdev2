@@ -62,17 +62,45 @@ function db(): PDO
 
 function connect_mysql(): PDO
 {
-    $dsn = sprintf(
-        'mysql:host=%s;port=%d;dbname=%s;charset=%s',
-        config('db.host'),
-        (int) config('db.port'),
-        config('db.name'),
-        config('db.charset')
-    );
+    $host = (string) config('db.host');
+    $port = (int) config('db.port');
+    $name = (string) config('db.name');
+    $charset = (string) config('db.charset');
+    $user = (string) config('db.user');
+    $password = (string) config('db.password');
 
-    return new PDO($dsn, (string) config('db.user'), (string) config('db.password'), [
-        PDO::ATTR_TIMEOUT => 5,
-    ]);
+    try {
+        return new PDO(
+            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s', $host, $port, $name, $charset),
+            $user,
+            $password,
+            [PDO::ATTR_TIMEOUT => 5]
+        );
+    } catch (PDOException $exception) {
+        // First run in XAMPP: the database does not exist yet. Create it so the
+        // student never has to touch phpMyAdmin before opening the site.
+        if (($exception->errorInfo[1] ?? 0) !== 1049) {
+            throw $exception;
+        }
+
+        $server = new PDO(
+            sprintf('mysql:host=%s;port=%d;charset=%s', $host, $port, $charset),
+            $user,
+            $password,
+            [PDO::ATTR_TIMEOUT => 5]
+        );
+        $server->exec(sprintf(
+            'CREATE DATABASE IF NOT EXISTS `%s` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',
+            str_replace('`', '', $name)
+        ));
+
+        return new PDO(
+            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s', $host, $port, $name, $charset),
+            $user,
+            $password,
+            [PDO::ATTR_TIMEOUT => 5]
+        );
+    }
 }
 
 function connect_sqlite(): PDO
