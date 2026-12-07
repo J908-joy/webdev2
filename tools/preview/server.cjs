@@ -154,7 +154,7 @@ writeLocalConfig();
         const temporaryName = '.preview-' + helper;
         const temporaryPath = path.join(APP_ROOT, temporaryName);
         try {
-            fs.copyFileSync(path.join(ROOT, 'tools', helper), temporaryPath);
+            fs.copyFileSync(path.join(APP_ROOT, 'tools', helper), temporaryPath);
             // Run it directly so the opt-in flag is set inside the same PHP
             // process, then discard it again.
             const seed = await php.run({

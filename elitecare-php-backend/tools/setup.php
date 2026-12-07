@@ -15,13 +15,17 @@ declare(strict_types=1);
  * to MySQL, so does this script.
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(403);
+// Guard: never allow this to be triggered from a web request. A browser always
+// sends REQUEST_METHOD; a shell never does.
+if (isset($_SERVER['REQUEST_METHOD']) || PHP_SAPI === 'apache2handler' || PHP_SAPI === 'fpm-fcgi') {
+    if (!headers_sent()) {
+        http_response_code(403);
+    }
     exit("This script must be run from the command line.\n");
 }
 
 $root = dirname(__DIR__);
-$options = array_slice($argv ?? [], 1);
+$options = array_slice($argv ?? $_SERVER['argv'] ?? [], 1);
 $wantDemo = in_array('--demo', $options, true);
 $wantStatus = in_array('--status', $options, true);
 
