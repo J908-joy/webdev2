@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="ucTitle ucDesc">
+  <title id="ucTitle">UML use case diagram — EliteCare Medical Hospital portal</title>
+  <desc id="ucDesc">Three actors: Visitor, Patient and Administrator, and the fourteen use cases they can perform inside the portal system boundary.</desc>
+  <style>
+    .bg { fill: #f7fafd; }
+    .boundary { fill: #ffffff; stroke: #0f4c81; stroke-width: 2; stroke-dasharray: 8 5; }
+    .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0a2f52; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5a6b80; }
+    .uc { fill: #e3eefa; stroke: #1466a8; stroke-width: 1.5; }
+    .ucText { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #0a2f52; text-anchor: middle; }
+    .actorText { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #101b2d; text-anchor: middle; }
+    .actor { fill: none; stroke: #2c3e55; stroke-width: 2; }
+    .assoc { stroke: #97a4b5; stroke-width: 1.4; fill: none; }
+    .inc { stroke: #0f766e; stroke-width: 1.3; fill: none; stroke-dasharray: 6 4; }
+    .incText { font: 500 10.5px "Segoe UI", Arial, sans-serif; fill: #0f766e; }
+  </style>
+
+  <rect class="bg" width="960" height="720"/>
+  <text class="title" x="30" y="34">Use case diagram — EliteCare Medical Hospital portal</text>
+  <text class="sub" x="30" y="54">Actors: Visitor, Patient, Administrator · System boundary shown as the dashed rectangle</text>
+
+  <!-- System boundary -->
+  <rect class="boundary" x="250" y="80" width="470" height="610" rx="14"/>
+  <text class="title" x="270" y="106" style="font-size:14px">EliteCare Portal</text>
+
+  <!-- Visitor actor -->
+  <g>
+    <circle class="actor" cx="120" cy="150" r="14"/>
+    <line class="actor" x1="120" y1="164" x2="120" y2="204"/>
+    <line class="actor" x1="96" y1="182" x2="144" y2="182"/>
+    <line class="actor" x1="120" y1="204" x2="100" y2="234"/>
+    <line class="actor" x1="120" y1="204" x2="140" y2="234"/>
+    <text class="actorText" x="120" y="254">Visitor</text>
+  </g>
+
+  <!-- Patient actor -->
+  <g>
+    <circle class="actor" cx="120" cy="380" r="14"/>
+    <line class="actor" x1="120" y1="394" x2="120" y2="434"/>
+    <line class="actor" x1="96" y1="412" x2="144" y2="412"/>
+    <line class="actor" x1="120" y1="434" x2="100" y2="464"/>
+    <line class="actor" x1="120" y1="434" x2="140" y2="464"/>
+    <text class="actorText" x="120" y="484">Patient</text>
+    <text class="sub" x="120" y="500" text-anchor="middle">(registered)</text>
+  </g>
+
+  <!-- Administrator actor -->
+  <g>
+    <circle class="actor" cx="850" cy="300" r="14"/>
+    <line class="actor" x1="850" y1="314" x2="850" y2="354"/>
+    <line class="actor" x1="826" y1="332" x2="874" y2="332"/>
+    <line class="actor" x1="850" y1="354" x2="830" y2="384"/>
+    <line class="actor" x1="850" y1="354" x2="870" y2="384"/>
+    <text class="actorText" x="850" y="404">Administrator</text>
+  </g>
+
+  <!-- Use cases (ellipses) -->
+  <g>
+    <ellipse class="uc" cx="420" cy="128" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="133">UC-01 Register account</text>
+
+    <ellipse class="uc" cx="420" cy="196" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="201">UC-02 Sign in / sign out</text>
+
+    <ellipse class="uc" cx="420" cy="264" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="269">UC-03 Book appointment</text>
+
+    <ellipse class="uc" cx="420" cy="332" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="337">UC-04 View appointments</text>
+
+    <ellipse class="uc" cx="420" cy="400" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="405">UC-05 Edit appointment</text>
+
+    <ellipse class="uc" cx="420" cy="468" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="473">UC-06 Cancel / complete</text>
+
+    <ellipse class="uc" cx="640" cy="196" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="201">UC-07 Delete record</text>
+
+    <ellipse class="uc" cx="640" cy="264" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="269">UC-08 Raise invoice</text>
+
+    <ellipse class="uc" cx="640" cy="332" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="337">UC-09 Record payment</text>
+
+    <ellipse class="uc" cx="640" cy="400" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="405">UC-10 Patient history</text>
+
+    <ellipse class="uc" cx="640" cy="468" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="473">UC-11 Reports / CSV</text>
+
+    <ellipse class="uc" cx="640" cy="536" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="541">UC-12 Manage specialists</text>
+
+    <ellipse class="uc" cx="640" cy="604" rx="86" ry="26"/>
+    <text class="ucText" x="640" y="609">UC-13 Manage accounts</text>
+
+    <ellipse class="uc" cx="420" cy="604" rx="98" ry="26"/>
+    <text class="ucText" x="420" y="609">UC-14 Manage my profile</text>
+  </g>
+
+  <!-- Associations: Visitor -->
+  <line class="assoc" x1="138" y1="196" x2="322" y2="176"/>
+
+  <!-- Associations: Patient -->
+  <line class="assoc" x1="144" y1="404" x2="322" y2="276"/>
+  <line class="assoc" x1="144" y1="412" x2="322" y2="332"/>
+  <line class="assoc" x1="144" y1="420" x2="322" y2="396"/>
+  <line class="assoc" x1="144" y1="428" x2="322" y2="458"/>
+  <line class="assoc" x1="150" y1="470" x2="322" y2="596"/>
+
+  <!-- Associations: Administrator -->
+  <line class="assoc" x1="836" y1="316" x2="694" y2="216"/>
+  <line class="assoc" x1="836" y1="320" x2="726" y2="264"/>
+  <line class="assoc" x1="836" y1="326" x2="726" y2="328"/>
+  <line class="assoc" x1="836" y1="332" x2="726" y2="396"/>
+  <line class="assoc" x1="836" y1="338" x2="726" y2="460"/>
+  <line class="assoc" x1="836" y1="344" x2="726" y2="528"/>
+  <line class="assoc" x1="836" y1="350" x2="726" y2="596"/>
+  <line class="assoc" x1="836" y1="356" x2="518" y2="128"/>
+  <line class="assoc" x1="836" y1="362" x2="518" y2="196"/>
+
+  <!-- include relationship: booking includes the clash check -->
+  <ellipse class="uc" cx="420" cy="536" rx="98" ry="26" style="fill:#d7f2ee;stroke:#0f766e"/>
+  <text class="ucText" x="420" y="541">Check slot is free</text>
+  <path class="inc" d="M420 290 L420 510"/>
+  <text class="incText" x="430" y="404">&lt;&lt;include&gt;&gt;</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "elitecare-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development-only preview server: runs the real PHP 8 application inside WebAssembly so the portal can be demonstrated without installing PHP.",
+  "type": "commonjs",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "@php-wasm/node": "^3.1.54",
+    "@php-wasm/universal": "^3.1.54"
+  }
+}

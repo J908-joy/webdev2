@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Generated data — never commit patient data or local databases
+elitecare-data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local configuration and secrets
+.env
+.env.local
+config.local.php
+
+# Hosting / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Test artefacts
+coverage/
+.phpunit.result.cache
+
+# Preview server (development only)
+tools/preview/node_modules/
+
+# Temporary preview helper files
+elitecare-php-backend/config.local.php
+elitecare-php-backend/.preview-*.php
