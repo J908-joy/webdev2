@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITECARE HOSPITAL | Sign in</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-auth-page="true">
+    <header>
+        <div class="brand">ELITECARE MEDICAL CENTER</div>
+    </header>
+    <main class="container auth-grid">
+        <div id="authPageError" class="auth-error" role="alert"></div>
+        <section class="card auth-card">
+            <h3>Sign in</h3>
+            <p>Sign in to access your hospital portal.</p>
+            <div id="loginError" class="auth-error" role="alert"></div>
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" autocomplete="username" maxlength="254" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-full">Sign in</button>
+            </form>
+        </section>
+        <section class="card auth-card">
+            <h3>Create a patient account</h3>
+            <p>Public registration creates a patient account only.</p>
+            <div id="registerError" class="auth-error" role="alert"></div>
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="registerName">Full name</label>
+                    <input type="text" id="registerName" autocomplete="name" maxlength="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password (at least 12 characters)</label>
+                    <input type="password" id="registerPassword" autocomplete="new-password" minlength="12" required>
+                </div>
+                <button type="submit" class="btn btn-full">Create patient account</button>
+            </form>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+</body>
+</html>

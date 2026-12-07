@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITECARE HOSPITAL | Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-pending">
+    <header>
+        <div class="brand">
+            <img class="brand-icon" src="assets/icon.svg" alt="" aria-hidden="true">
+            <span class="brand-text">ELITECARE MEDICAL HOSPITAL</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="appointments.html">Appointments</a></li>
+                <li><a href="billing.html">Billing</a></li>
+                
+            </ul>
+        </nav>
+        <div class="auth-controls">
+            <span id="currentUser"></span>
+            <button type="button" class="btn btn-secondary" id="logoutButton">Sign out</button>
+        </div>
+    </header>
+<main class="container">
+    <div id="pageAuthError" class="auth-error" role="alert"></div>
+    <section class="hero">
+        <h3>Hospital Operations & Patient Care Portal</h3>
+        <p>Centralized management for patient appointments scheduling, electronic clinical records, and automated billing.</p>
+    <div class="btn-group">
+        <a href="appointments.html" class="btn">Book Appointment</a>
+        <a href="billing.html" class="btn btn-secondary">Process Billing</a>
+    </div>
+    </section>
+    <section class="grid-3">
+        <div class="card">
+            <h3>Patient Scheduling</h3>
+            <p>Assign patients to specialists across cardiology,pediatrics, and General Medicine without double-booking.</p>
+            </div>
+        <div class="card">
+            <h3>Electronic Clinical Records</h3>
+            <p>Maintain accrurate digital histories of patients visits, clinical diagnoses and Prescribed Treatments.</p>
+        </div>
+        <div class="card">
+            <h3>Automated Billing</h3>
+            <p>Calculate consultation and medication fees into itemized invoices with realtime payment status tracking.</p>
+        </div>
+    </section>
+</main>
+<footer>
+    <p style="text-align: center;">&copy; ELITECARE MEDICAL HOSPITAL. All rights reserved.</p>
+</footer>
+<script src="auth.js"></script>
+</body>
+</html>
