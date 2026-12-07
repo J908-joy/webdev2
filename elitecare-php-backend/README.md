@@ -9,8 +9,8 @@ Built for **SPI 2301 — Web Application Development II**, Kirinyaga University.
 
 | | |
 | --- | --- |
-| **Live demo** | *(add your URL here after deploying — see [the deployment guide](docs/07-deployment-guide.md))* |
-| **Documentation** | [docs/README.md](docs/README.md) — proposal, analysis, UML, ERD, flowcharts, testing, user manual, deployment |
+| **Live demo** | *(add your URL here after deploying — see [the deployment guide](../docs/07-deployment-guide.md))* |
+| **Documentation** | [docs/README.md](../docs/README.md) — proposal, analysis, UML, ERD, flowcharts, testing, user manual, deployment |
 | **Local URL on XAMPP** | <http://localhost/elitecare-php-backend/> |
 | **PHP version** | 8.0+ (developed and tested on 8.3) |
 | **Database** | MySQL 8 / MariaDB (SQLite fallback for development only) |
@@ -35,6 +35,16 @@ stored in recoverable form.
 
 ---
 
+## Get the code
+
+```bash
+git clone https://github.com/J908-joy/webdev2.git
+cd webdev2/elitecare-php-backend
+```
+
+Requires **PHP 8.0+** (8.3 recommended) and **MySQL 8 / MariaDB** — both ship with
+XAMPP. No Composer, no npm, no build step.
+
 ## Quick start on XAMPP (Windows)
 
 ```text
@@ -44,6 +54,15 @@ stored in recoverable form.
 4. cd into the folder and run:  php tools/setup.php --demo
 5. Open http://localhost/elitecare-php-backend/
 ```
+
+Prefer XAMPP's PHP? Run step 4 as
+`C:\xampp\php\php.exe tools\setup.php --demo`. If your version of XAMPP has no
+`php.exe` on the PATH, that full path is the safest form.
+
+**No MySQL yet?** The database is created for you: on the first request the portal
+issues `CREATE DATABASE IF NOT EXISTS elitecare` and builds its tables, so you can
+skip phpMyAdmin entirely. `database/schema.sql` is still provided for anyone who
+prefers importing the SQL by hand.
 
 `tools/setup.php` creates the `elitecare` database and its tables, seeds the five
 specialists, creates the administrator from your configuration, and (with
@@ -79,7 +98,7 @@ should run on MySQL (start it in the XAMPP Control Panel).
 
 `config.local.php` is git-ignored, so credentials never reach the repository.
 Every setting can also be supplied as an environment variable — see
-[the deployment guide](docs/07-deployment-guide.md#administrator-account).
+[the deployment guide](../docs/07-deployment-guide.md#administrator-account).
 
 ### Administrator vs patient
 
@@ -178,15 +197,15 @@ directly and never use this bridge.
 
 | Document | Contents |
 | --- | --- |
-| [docs/README.md](docs/README.md) | Index of all documents |
-| [01 — Project proposal](docs/01-project-proposal.md) | Title, members, problem statement, justification, objectives, methodology |
-| [02 — System analysis](docs/02-analysis.md) | Functional and non-functional requirements, use cases, UML diagrams |
-| [03 — System design](docs/03-system-design.md) | Architecture, flowcharts, ERD and schema, wireframes, validation design |
-| [04 — Development](docs/04-development.md) | How each rubric requirement is met, security implementation, debugging log |
-| [05 — Testing](docs/05-testing.md) | Automated suite output and 12 documented test cases |
-| [06 — User manual](docs/06-user-manual.md) | Step-by-step instructions for patients and administrators |
-| [07 — Deployment guide](docs/07-deployment-guide.md) | XAMPP, 000webhost / InfinityFree, Render, post-deploy checklist |
-| [08 — Screenshots](docs/08-screenshots-and-captions.md) | Capture list and report captions |
+| [docs/README.md](../docs/README.md) | Index of all documents |
+| [01 — Project proposal](../docs/01-project-proposal.md) | Title, members, problem statement, justification, objectives, methodology |
+| [02 — System analysis](../docs/02-analysis.md) | Functional and non-functional requirements, use cases, UML diagrams |
+| [03 — System design](../docs/03-system-design.md) | Architecture, flowcharts, ERD and schema, wireframes, validation design |
+| [04 — Development](../docs/04-development.md) | How each rubric requirement is met, security implementation, debugging log |
+| [05 — Testing](../docs/05-testing.md) | Automated suite output and 12 documented test cases |
+| [06 — User manual](../docs/06-user-manual.md) | Step-by-step instructions for patients and administrators |
+| [07 — Deployment guide](../docs/07-deployment-guide.md) | XAMPP, 000webhost / InfinityFree, Render, post-deploy checklist |
+| [08 — Screenshots](../docs/08-screenshots-and-captions.md) | Capture list and report captions |
 
 ## Licence and academic use
 

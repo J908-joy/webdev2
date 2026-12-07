@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# EliteCare — Apache configuration (XAMPP, cPanel, InfinityFree, 000webhost).
+#
+# Everything sensitive (configuration, SQL, libraries, CLI scripts) is kept
+# outside the browser's reach; if Apache ignores this file the app still works,
+# it is simply less hardened.
+# ---------------------------------------------------------------------------
+
+# Directory listing off, so /assets/img/ cannot be browsed.
+Options -Indexes
+
+# The hospital's own entry points are the only things that may run.
+<FilesMatch "^(config\.local\.php|config\.example\.php|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sqlite|sqlite3|db|sql|log|md|ini)$">
+    Require all denied
+</FilesMatch>
+
+# include/, database/ and tools/ hold libraries, SQL and CLI-only scripts.
+RedirectMatch 404 ^.*/(includes|database|tools)/
+
+# Sensible defaults.
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Cache the stylesheet and icons, never the HTML.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Friendly error pages.
+ErrorDocument 403 /index.php
