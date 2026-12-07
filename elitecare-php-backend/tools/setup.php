@@ -142,7 +142,25 @@ if ($wantDemo) {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Summary
+// 6. Demo patient account (only with --demo)
+// ---------------------------------------------------------------------------
+if ($wantDemo) {
+    $demoEmail = 'patient@elitecare.test';
+    $statement = $pdo->prepare('SELECT id FROM users WHERE email = ?');
+    $statement->execute([$demoEmail]);
+
+    if ($statement->fetch()) {
+        report('demo patient', $demoEmail . ' ready');
+    } else {
+        [$patient, $patientError] = register_patient('Joy Wangechi', $demoEmail, 'PatientPassword123');
+        report('demo patient', $patientError === null
+            ? $demoEmail . ' created'
+            : 'could not be created — ' . $patientError, $patientError === null);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 7. Summary
 // ---------------------------------------------------------------------------
 echo "  " . str_repeat('-', 46) . "\n";
 echo "\n  Next step: open the portal in your browser\n";
@@ -151,6 +169,12 @@ echo "    http://localhost:8000/                       (if you used php -S)\n";
 echo "\n";
 if ($adminEmail !== '') {
     echo "  Sign in as the administrator with: {$adminEmail}\n";
+}
+if ($wantDemo) {
+    echo "  ... or as the demo patient:      patient@elitecare.test\n";
+    echo "  (the demo patient's password is PatientPassword123 — change it in\n";
+    echo "  the portal after signing in if you use this data in a real demo.)\n\n";
+} else {
     echo "  Patients create their own accounts from the registration page.\n\n";
 }
 echo "  Run the automated tests at any time with:\n";
