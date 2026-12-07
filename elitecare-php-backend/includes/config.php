@@ -32,7 +32,10 @@ function config(?string $path = null, mixed $fallback = null): mixed
             $driver = 'mysql';
         }
 
-        $dataDir = (string) env_value('ELITECARE_DATA_DIR', dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'elitecare-data');
+        // The SQLite fallback lives in the system temp directory, which is
+        // outside the web root on XAMPP and on shared hosting — so a stray
+        // database file can never be downloaded over HTTP.
+        $dataDir = (string) env_value('ELITECARE_DATA_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'elitecare-data');
 
         $config = [
             'app' => [

@@ -8,10 +8,13 @@ elitecare-data/
 *.sqlite-wal
 *.sqlite-shm
 
-# Local configuration and secrets
+# Local configuration and secrets.
+# config.example.php is the committed template; config.local.php holds the
+# real credentials and must never be committed.
 .env
 .env.local
 config.local.php
+!config.example.php
 
 # Hosting / editor noise
 .DS_Store
@@ -24,9 +27,8 @@ Thumbs.db
 coverage/
 .phpunit.result.cache
 
-# Preview server (development only)
-tools/preview/node_modules/
-
-# Temporary preview helper files
-elitecare-php-backend/config.local.php
+# Temporary helper files written by the development preview server
 elitecare-php-backend/.preview-*.php
+
+# Build output of the optional local PHP server
+tools/preview/node_modules/

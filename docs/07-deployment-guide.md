@@ -9,6 +9,42 @@ itself.
 
 ---
 
+## 7.0 Cloning the repository and running it locally
+
+```bash
+git clone https://github.com/J908-joy/webdev2.git
+cd webdev2
+git checkout main          # or the branch you were given
+```
+
+The application lives in `elitecare-php-backend/`. Three commands get it running:
+
+```bash
+cd elitecare-php-backend
+cp config.example.php config.local.php     # then edit the db password + admin login
+php tools/setup.php --demo                 # create the database, tables, admin, demo rows
+php -S 127.0.0.1:8000                      # or copy the folder into C:\xampp\htdocs\
+```
+
+Then open <http://127.0.0.1:8000/> (or
+<http://localhost/elitecare-php-backend/> under XAMPP).
+
+Useful variations:
+
+| Command | What it does |
+| --- | --- |
+| `php tools/setup.php` | Create the database, tables, specialists and the administrator (no demo rows) |
+| `php tools/setup.php --demo` | The above **plus** six months of sample appointments and invoices |
+| `php tools/setup.php --status` | Show the active driver, database and row counts |
+| `php tests/run-tests.php` | Run the 22 automated assertions (uses a throwaway SQLite file) |
+
+**If MySQL is not running**, the pages still open: the application falls back to a
+SQLite file in the system temp directory and shows an amber banner explaining it.
+That is only for a first look — start MySQL in XAMPP and re-run
+`php tools/setup.php` to use the real MySQL database.
+
+---
+
 ## 7.1 Local set-up on XAMPP (Windows)
 
 ### Step 1 — Install and start XAMPP
@@ -192,8 +228,9 @@ Then re-upload the changed files through the hosting file manager (or re-deploy
 on Render). If you changed `database/schema.sql`, import the new statements in
 phpMyAdmin — the tables use `CREATE TABLE IF NOT EXISTS`, so re-importing is safe.
 
-**Never** commit `config.local.php`, the `elitecare-data/` folder or any `.sqlite`
-file; `.gitignore` already excludes them.
+**Never** commit `config.local.php` or any `.sqlite` file; `.gitignore` already
+excludes both. (`config.example.php` is the committed template — copy it to
+`config.local.php` and edit that.)
 
 ---
 

@@ -40,13 +40,20 @@ stored in recoverable form.
 ```text
 1. Install XAMPP and start Apache + MySQL.
 2. Copy elitecare-php-backend/ into  C:\xampp\htdocs\
-3. phpMyAdmin → Import → database/schema.sql        (creates the "elitecare" database)
-4. Optional: also import database/seed.sql           (sample appointments + invoices)
+3. cp config.example.php config.local.php     (fill in your MySQL password)
+4. cd into the folder and run:  php tools/setup.php --demo
 5. Open http://localhost/elitecare-php-backend/
 ```
 
-Create `elitecare-php-backend/config.local.php` to set your MySQL password and the
-administrator account:
+`tools/setup.php` creates the `elitecare` database and its tables, seeds the five
+specialists, creates the administrator from your configuration, and (with
+`--demo`) adds six months of realistic demo data so the dashboard and reports are
+populated. Use `php tools/setup.php --status` at any time to see what is
+configured and how many rows each table holds.
+
+Step 3 is the only manual edit. Copy `config.example.php` (the committed
+template) to `config.local.php` — which is git-ignored — and set the database
+password and the administrator account:
 
 ```php
 <?php
@@ -65,6 +72,10 @@ return [
     ],
 ];
 ```
+
+If MySQL is not running, the pages still open on an automatic SQLite fallback file
+and show a banner saying so — useful for a first look, but the final submission
+should run on MySQL (start it in the XAMPP Control Panel).
 
 `config.local.php` is git-ignored, so credentials never reach the repository.
 Every setting can also be supplied as an environment variable — see
